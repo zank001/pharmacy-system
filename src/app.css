@@ -1,0 +1,46 @@
+@import 'tailwindcss';
+
+html {
+  font-family: 'Sarabun', 'Noto Sans Thai', system-ui, -apple-system, sans-serif;
+}
+
+/* ---------- Print (ใบเสร็จ 80mm + ฉลากยา) ----------
+   #print-root แสดงปกติบนจอ (เป็น preview ในหน้าต่างพิมพ์)
+   ตอนสั่งพิมพ์ ซ่อนทุกอย่างยกเว้นเนื้อหาใน #print-root */
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #print-root,
+  #print-root * {
+    visibility: visible;
+  }
+  #print-root {
+    display: block;
+    position: absolute;
+    inset: 0;
+    background: white;
+  }
+  @page {
+    margin: 4mm;
+  }
+}
+
+.receipt-80mm {
+  width: 72mm;
+  font-size: 12px;
+  line-height: 1.45;
+  color: #000;
+}
+
+.drug-label {
+  width: 80mm;
+  border: 1px dashed #999;
+  padding: 3mm;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #000;
+  page-break-inside: avoid;
+  margin-bottom: 3mm;
+}
