@@ -4,14 +4,18 @@ import type { Sale } from './types'
 import PosView from './components/PosView'
 import StockView from './components/StockView'
 import HistoryView from './components/HistoryView'
+import PurchaseView from './components/PurchaseView'
+import DashboardView from './components/DashboardView'
 import SettingsView from './components/SettingsView'
 import PrintSheet from './components/PrintSheet'
 
-type Tab = 'pos' | 'stock' | 'history' | 'settings'
+type Tab = 'dashboard' | 'pos' | 'stock' | 'purchase' | 'history' | 'settings'
 
 const TABS: { id: Tab; label: string; hotkey?: string }[] = [
+  { id: 'dashboard', label: '📊 ภาพรวม' },
   { id: 'pos', label: '🛒 ขายหน้าร้าน', hotkey: 'F2' },
-  { id: 'stock', label: '📦 สต็อก & รับของ', hotkey: 'F6' },
+  { id: 'stock', label: '📦 คลังสินค้า', hotkey: 'F6' },
+  { id: 'purchase', label: '🚚 จัดซื้อ', hotkey: 'F7' },
   { id: 'history', label: '🧾 ประวัติบิล' },
   { id: 'settings', label: '⚙️ ตั้งค่า' },
 ]
@@ -35,6 +39,9 @@ export default function App() {
       } else if (e.key === 'F6') {
         e.preventDefault()
         setTab('stock')
+      } else if (e.key === 'F7') {
+        e.preventDefault()
+        setTab('purchase')
       }
     }
     window.addEventListener('keydown', onKey)
@@ -44,12 +51,12 @@ export default function App() {
   return (
     <div className="min-h-screen bg-slate-100 text-slate-800">
       <div id="app-root">
-        <header className="bg-teal-700 text-white px-4 py-2 flex items-center gap-4 shadow">
+        <header className="bg-teal-700 text-white px-4 py-2 flex items-center gap-x-4 gap-y-2 flex-wrap shadow">
           <h1 className="font-bold text-lg">💊 {app.settings.storeName}</h1>
-          <span className="text-teal-100 text-xs hidden sm:inline">
+          <span className="text-teal-100 text-xs hidden xl:inline">
             Prototype (Phase 0) — ข้อมูลเก็บในเครื่องนี้เท่านั้น (localStorage)
           </span>
-          <nav className="ml-auto flex gap-1">
+          <nav className="ml-auto flex gap-1 flex-wrap">
             {TABS.map((t) => (
               <button
                 key={t.id}
@@ -66,6 +73,8 @@ export default function App() {
         </header>
 
         <main className="p-3 max-w-7xl mx-auto">
+          {tab === 'dashboard' && <DashboardView app={app} onGo={setTab} />}
+          {tab === 'purchase' && <PurchaseView app={app} />}
           {tab === 'pos' && <PosView app={app} onPrinted={setPrintJob} />}
           {tab === 'stock' && <StockView app={app} />}
           {tab === 'history' && <HistoryView app={app} onPrint={setPrintJob} />}

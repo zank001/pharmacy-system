@@ -1,4 +1,4 @@
-import type { Product, Lot, Settings } from './types'
+import type { Product, Lot, Settings, Supplier } from './types'
 
 // ยาตัวอย่างสำหรับทดลอง UX — lot/ราคา/บาร์โค้ดสมมุติทั้งหมด ห้ามใช้อ้างอิงจริง
 // (Phase 0 DoD: ระหว่างทดลองหน้างานให้แทนที่ด้วยรายการจริงของร้าน ~50 SKU)
@@ -16,7 +16,7 @@ const P = (
   isDrug = true,
 ): Product => ({ id: 'p-' + sku, sku, name, genericName, isDrug, legalCategory, baseUnit, sellingPrice, barcode, defaultLabelInstruction, warningText })
 
-export const SEED_PRODUCTS: Product[] = [
+const BASE_PRODUCTS: Product[] = [
   P('MED-001', 'Paracap 500', 'paracetamol 500 mg', 'HOUSEHOLD', 'เม็ด', 1.0, '8850001000019', 'ครั้งละ 1-2 เม็ด ทุก 4-6 ชม. เวลาปวด/มีไข้ ไม่เกินวันละ 8 เม็ด', 'ห้ามกินติดต่อกันเกิน 5 วัน'),
   P('MED-002', 'Ibromed 400', 'ibuprofen 400 mg', 'DANGEROUS', 'เม็ด', 3.0, '8850001000026', 'ครั้งละ 1 เม็ด วันละ 3 ครั้ง หลังอาหารทันที', 'ระคายกระเพาะ — กินหลังอาหารทันที ห้ามใช้ในผู้ป่วยโรคไต/แผลกระเพาะ'),
   P('MED-003', 'Amoxcap 500', 'amoxicillin 500 mg', 'DANGEROUS', 'แคปซูล', 4.0, '8850001000033', 'ครั้งละ 1 แคปซูล วันละ 3 ครั้ง หลังอาหาร กินติดต่อกันจนหมด', 'แพ้ penicillin ห้ามใช้'),
@@ -86,6 +86,24 @@ export const SEED_LOTS: Lot[] = [
   L('p-GEN-001', 'ALC2609', 600, 11.0, 40),
   L('p-GEN-002', 'GAU2610', 700, 5.0, 4), // สต็อกต่ำ
 ]
+
+// ผู้จำหน่ายสมมุติทั้งหมด
+export const SEED_SUPPLIERS: Supplier[] = [
+  { id: 's-001', code: 'SUP-001', name: 'บจก. ตัวอย่างเภสัช (เดโม)', contactName: 'คุณสมชาย', phone: '02-000-0001', address: 'กรุงเทพฯ', taxId: '0100000000001', licenseNo: '', paymentTermDays: 30, active: true },
+  { id: 's-002', code: 'SUP-002', name: 'หจก. เหนือเวชภัณฑ์ (เดโม)', contactName: 'คุณวิไล', phone: '053-000-002', address: 'เชียงใหม่', taxId: '0500000000002', licenseNo: '', paymentTermDays: 15, active: true },
+  { id: 's-003', code: 'SUP-003', name: 'ร้านขายส่งยาตัวอย่าง (เดโม)', contactName: 'คุณประเสริฐ', phone: '053-000-003', address: 'แม่ฮ่องสอน', taxId: '0580000000003', licenseNo: '', paymentTermDays: 0, active: true },
+]
+
+// จุดสั่งซื้อตัวอย่าง: 20% ของสต็อกตั้งต้น (ขั้นต่ำ 10) · เสนอสั่งครั้งละ ~60% ของสต็อกตั้งต้น
+export const SEED_PRODUCTS: Product[] = BASE_PRODUCTS.map((p, i) => {
+  const stock = SEED_LOTS.filter((l) => l.productId === p.id).reduce((s, l) => s + l.qtyOnHand, 0)
+  return {
+    ...p,
+    reorderPoint: Math.max(10, Math.ceil(stock * 0.2)),
+    reorderQty: Math.max(20, Math.ceil(stock * 0.6)),
+    preferredSupplierId: SEED_SUPPLIERS[i % SEED_SUPPLIERS.length].id,
+  }
+})
 
 export const SEED_SETTINGS: Settings = {
   storeName: 'ร้านยาตัวอย่าง (เดโม)',

@@ -46,3 +46,29 @@ export const LEGAL_LABEL: Record<string, { label: string; cls: string }> = {
   DANGEROUS: { label: 'ยาอันตราย — เภสัชกรส่งมอบ', cls: 'bg-amber-100 text-amber-800' },
   SPECIAL_CONTROL: { label: 'ยาควบคุมพิเศษ — ต้องมีใบสั่งยา', cls: 'bg-red-100 text-red-700' },
 }
+
+export function round2(n: number): number {
+  return Math.round(n * 100) / 100
+}
+
+export const PO_STATUS: Record<string, { label: string; cls: string }> = {
+  DRAFT: { label: 'ร่าง', cls: 'bg-slate-100 text-slate-600' },
+  ORDERED: { label: 'สั่งแล้ว รอรับของ', cls: 'bg-sky-100 text-sky-700' },
+  PARTIAL: { label: 'รับบางส่วน', cls: 'bg-amber-100 text-amber-800' },
+  RECEIVED: { label: 'รับครบแล้ว', cls: 'bg-emerald-100 text-emerald-700' },
+  CLOSED: { label: 'ปิดรับ (ไม่ครบ)', cls: 'bg-slate-200 text-slate-700' },
+  CANCELLED: { label: 'ยกเลิก', cls: 'bg-red-100 text-red-700' },
+}
+
+export const MOVEMENT_LABEL: Record<string, string> = {
+  RECEIVE: 'รับเข้า',
+  SALE: 'ขาย',
+  ADJUST: 'ปรับยอด',
+  DISPOSE: 'ตัดจำหน่าย',
+}
+
+/** ค้นหาสินค้าด้วยชื่อ / generic / SKU / บาร์โค้ด */
+export function matchProduct(p: { name: string; genericName: string; sku: string; barcode: string }, query: string): boolean {
+  const q = query.trim().toLowerCase()
+  return !q || p.name.toLowerCase().includes(q) || p.genericName.toLowerCase().includes(q) || p.sku.toLowerCase().includes(q) || p.barcode === q
+}

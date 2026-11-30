@@ -23,8 +23,12 @@
 ## 🗺️ สถานะปัจจุบัน
 
 - [x] เอกสารออกแบบครบชุด (ผ่านการตรวจสอบความสอดคล้อง/กฎหมาย/ความครบถ้วนแล้ว)
-- [ ] **Phase 0** — เว็บ prototype POS + สต็อก FEFO (Vite + React + localStorage) ที่ root ของ repo นี้
+- [ ] **Phase 0** — เว็บ prototype (Vite + React + localStorage) ที่ root ของ repo นี้
       → deploy ขึ้น GitHub Pages: `zank001.github.io/pharmacy-system/`
+  - 📊 **ภาพรวมบริหาร** — ยอดขาย/กำไรขั้นต้น วันนี้-เดือนนี้, มูลค่าคลัง, สินค้าขายดี, สิ่งที่ต้องจัดการ
+  - 🛒 **ขายหน้าร้าน (POS)** — ค้นหา/ยิงบาร์โค้ด, ตัดสต็อก FEFO, ใบเสร็จ 80mm + ฉลากยา, ยกเลิกบิล
+  - 📦 **คลังสินค้า** — คงเหลือราย lot/วันหมดอายุ, ทะเบียนสินค้า, นับ/ปรับยอด, ตัดจำหน่าย, stock card
+  - 🚚 **จัดซื้อ** — ผู้จำหน่าย, แนะนำสั่งซื้อตามจุดสั่งซื้อ, ใบสั่งซื้อ (PO), รับของตาม PO/รับตรง (ใบรับของ)
 - [ ] **Phase 1** — MVP ร้านเดียว: FastAPI + PostgreSQL จริง (`frontend/` + `backend/`)
 - [ ] **Phase 2** — Clinical & Compliance: DDI/CDS, บัญชียาควบคุม, รายงาน ขย.
 - [ ] **Phase 3** — Growth: CRM, dashboard, multi-branch, e-prescription
