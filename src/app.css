@@ -21,6 +21,8 @@ html {
     position: absolute;
     inset: 0;
     background: white;
+    overflow: visible;
+    padding: 4mm;
   }
   @page {
     margin: 4mm;

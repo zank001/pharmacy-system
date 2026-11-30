@@ -11,7 +11,7 @@ const FIELDS: { key: keyof Settings; label: string; type?: 'number' }[] = [
   { key: 'pharmacistName', label: 'ชื่อเภสัชกรผู้มีหน้าที่ปฏิบัติการ' },
   { key: 'pharmacistLicenseNo', label: 'เลขที่ใบประกอบวิชาชีพ' },
   { key: 'expiryWarnDays', label: 'เตือนยาใกล้หมดอายุล่วงหน้า (วัน)', type: 'number' },
-  { key: 'lowStockMin', label: 'เกณฑ์สต็อกต่ำต่อสินค้า (หน่วย)', type: 'number' },
+  { key: 'lowStockMin', label: 'จุดสั่งซื้อเริ่มต้น (ใช้กับสินค้าที่ไม่ได้ตั้งรายตัว)', type: 'number' },
 ]
 
 export default function SettingsView({ app }: { app: AppState }) {
@@ -93,7 +93,7 @@ export default function SettingsView({ app }: { app: AppState }) {
         </div>
         <div className="mt-4 text-xs text-slate-400">
           <div className="font-semibold text-slate-500">Hotkeys</div>
-          F2 = ไปช่องค้นหาขาย · F6 = สต็อก · F8 = ชำระเงิน · Esc = ปิดหน้าต่าง
+          F2 = ไปช่องค้นหาขาย · F6 = คลังสินค้า · F7 = จัดซื้อ · F8 = ชำระเงิน · Esc = ปิดหน้าต่าง
         </div>
       </section>
     </div>
